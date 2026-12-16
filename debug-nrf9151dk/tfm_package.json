@@ -1,0 +1,154 @@
+{
+  "package": "tfm-nrf9151-prebuilt-ncs-lts-3.4",
+  "blob": "debug-nrf9151dk",
+  "kind": "debug",
+  "ncs_version": "3.4.3 (lts)",
+  "soc": "nrf9151",
+  "tfm_platform": "nordic_nrf nrf9120 (SOC_NRF9120)",
+  "built_for_board_target": "nrf9151dk/nrf9151/ns",
+  "profile": "minimal",
+  "mcuboot_image_number": 1,
+  "tfm_build_type": "MinSizeRel",
+  "images": {
+    "tfm_s.hex": {
+      "sha256": "cc8b222c4f482f6988f69d6480b6fda51c32039d7ee987a4fea29419caed9ae4",
+      "min_addr": "0x10200",
+      "max_addr": "0x17d8f"
+    },
+    "tfm_s.bin": {
+      "sha256": "c76032811b044f1d3eac6da809be1d8239625d8801296bb0b5149c5f2e6af211",
+      "size": 31632,
+      "size_limit": "0x7e00 (secure partition minus 0x200 MCUboot header)"
+    }
+  },
+  "layout": {
+    "boot_partition": {
+      "start": "0x0",
+      "size": "0x10000",
+      "end": "0x10000"
+    },
+    "slot0_partition": {
+      "start": "0x10000",
+      "size": "0x70000",
+      "end": "0x80000"
+    },
+    "slot0_s_partition": {
+      "start": "0x10000",
+      "size": "0x8000",
+      "end": "0x18000"
+    },
+    "slot0_ns_partition": {
+      "start": "0x18000",
+      "size": "0x68000",
+      "end": "0x80000"
+    },
+    "slot1_partition": {
+      "start": "0x80000",
+      "size": "0x70000",
+      "end": "0xf0000"
+    },
+    "sram0_s": {
+      "start": "0x20000000",
+      "size": "0x8000",
+      "end": "0x20008000"
+    },
+    "sram0_ns": {
+      "start": "0x20008000",
+      "size": "0x38000",
+      "end": "0x20040000"
+    },
+    "storage_partition": {
+      "start": "0xf0000",
+      "size": "0x10000",
+      "end": "0x100000"
+    }
+  },
+  "layout_requirement": "The application's Devicetree MUST provide exactly this flash/RAM layout; TF-M is linked at a fixed address and configures the SPU from these values.",
+  "tfm_secure_uart": {
+    "instance": "uart1",
+    "shared_with_ns": false,
+    "node": "uart1",
+    "pins": {
+      "TX": "P0.29",
+      "RTS": "P0.16",
+      "RX": "P0.28",
+      "CTS": "P0.17"
+    },
+    "current-speed": 115200,
+    "hw-flow-control": false
+  },
+  "tfm_log_silenced": false,
+  "tfm_kconfig": {
+    "TFM_ALLOW_NON_SECURE_FAULT_HANDLING": "y",
+    "TFM_ALLOW_NON_SECURE_RESET": "y",
+    "TFM_BL2_NOT_SUPPORTED": "y",
+    "TFM_BOARD": "<ncs-workspace>/nrf/modules/trusted-firmware-m/tfm_boards/nrf9120",
+    "TFM_CMAKE_BUILD_TYPE_MINSIZEREL": "y",
+    "TFM_CPU_FREQ_MHZ": "128",
+    "TFM_CRYPTO_CONC_OPER_NUM": "1",
+    "TFM_CRYPTO_ENGINE_BUF_SIZE": "1",
+    "TFM_CRYPTO_IOVEC_BUFFER_SIZE": "512",
+    "TFM_CRYPTO_PARTITION_STACK_SIZE": "0x600",
+    "TFM_CRYPTO_RNG_MODULE_ENABLED": "y",
+    "TFM_EXCEPTION_INFO_DUMP": "y",
+    "TFM_FLASH_MERGED_BINARY": "y",
+    "TFM_HW_INIT_NRF_PERIPHERALS": "y",
+    "TFM_HW_INIT_RESET_ON_BOOT": "y",
+    "TFM_IMAGE_VERSION_NS": "0.0.0+0",
+    "TFM_IMAGE_VERSION_S": "0.0.0+0",
+    "TFM_ISOLATION_LEVEL": "1",
+    "TFM_MCUBOOT_HEADER_SIZE": "0x200",
+    "TFM_MCUBOOT_IMAGE_NUMBER": "1",
+    "TFM_NRF_NS_STORAGE": "y",
+    "TFM_PARTITION_CRYPTO": "y",
+    "TFM_PARTITION_PLATFORM": "y",
+    "TFM_PARTITION_PLATFORM_CUSTOM_REBOOT": "y",
+    "TFM_PLATFORM_NV_COUNTER_MODULE_DISABLED": "y",
+    "TFM_PLATFORM_SERVICE_INPUT_BUFFER_SIZE": "64",
+    "TFM_PLATFORM_SERVICE_OUTPUT_BUFFER_SIZE": "64",
+    "TFM_PLATFORM_SP_STACK_SIZE": "0x400",
+    "TFM_PROFILE_TYPE_MINIMAL": "y",
+    "TFM_PSA_TEST_NONE": "y",
+    "TFM_QCBOR_PATH": "<ncs-workspace>/modules/tee/tf-m/qcbor",
+    "TFM_SECURE_UART": "y",
+    "TFM_SECURE_UART1": "y",
+    "TFM_SFN": "y",
+    "TFM_SPM_LOG_LEVEL_INFO": "y",
+    "TFM_S_CODE_VECTOR_TABLE_SIZE": "0x144",
+    "TFM_T_COSE_PATH": "<ncs-workspace>/modules/tee/tf-m/t_cose"
+  },
+  "toolchain": "arm-zephyr-eabi-gcc (Zephyr SDK 0.17.4) 12.2.0",
+  "provenance": {
+    "sdk-nrf": {
+      "path": "nrf",
+      "rev": "2b12de0c26e92d5a98db1f2cdf2e75943adb4fa1",
+      "describe": "v3.4.3-12-g2b12de0c26",
+      "dirty": false
+    },
+    "sdk-zephyr": {
+      "path": "zephyr",
+      "rev": "8e386eff46c248b6c641797001e7b83ce7ae844c",
+      "describe": "ncs-v3.4.3-50-g8e386eff46c",
+      "dirty": false
+    },
+    "sdk-trusted-firmware-m": {
+      "path": "modules/tee/tf-m/trusted-firmware-m",
+      "rev": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+      "describe": "ncs-v3.4.3",
+      "dirty": false
+    },
+    "oberon-psa-crypto": {
+      "path": "modules/crypto/oberon-psa-crypto",
+      "rev": "e8db62ed0fba5028e7ae0eba7b1fb63436ae6416",
+      "describe": "ncs-v3.4.3",
+      "dirty": false
+    },
+    "tf-psa-crypto": {
+      "path": "modules/crypto/tf-psa-crypto",
+      "rev": "2fe4a69cb578123ec919f7a102ef417a6ef1cbd8",
+      "describe": "zephyr_tf-psa-crypto_v1.1.2_2fe4a69cb5",
+      "dirty": false
+    }
+  },
+  "built_from": "samples/cellular/http_update/application_update via west build --sysbuild -b nrf9151dk/nrf9151/ns"
+}
